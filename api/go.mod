@@ -1,4 +1,4 @@
-module github.com/josuetorr/shop-api
+module github.com/josuetorr/space/api
 
 go 1.24.1
 

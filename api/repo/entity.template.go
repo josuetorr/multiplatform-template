@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"time"
 
-	"github.com/josuetorr/shop-api/types"
+	"github.com/josuetorr/space/api/types"
 )
 
 const (

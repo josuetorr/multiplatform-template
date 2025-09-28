@@ -1,10 +1,10 @@
 package main
 
 import (
-	app "github.com/josuetorr/shop-api/internal"
-	"github.com/josuetorr/shop-api/routes"
-	"github.com/josuetorr/shop-api/storage"
-	"github.com/josuetorr/shop-api/store"
+	app "github.com/josuetorr/space/api/internal"
+	"github.com/josuetorr/space/api/routes"
+	"github.com/josuetorr/space/api/storage"
+	"github.com/josuetorr/space/api/store"
 )
 
 func main() {

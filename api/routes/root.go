@@ -3,9 +3,9 @@ package routes
 import (
 	"github.com/go-chi/chi"
 	"github.com/go-chi/chi/middleware"
-	"github.com/josuetorr/shop-api/repo"
-	v1 "github.com/josuetorr/shop-api/routes/v1"
-	"github.com/josuetorr/shop-api/storage"
+	"github.com/josuetorr/space/api/repo"
+	v1 "github.com/josuetorr/space/api/routes/v1"
+	"github.com/josuetorr/space/api/storage"
 )
 
 func Root(store *repo.Storer, storer storage.Storer) *chi.Mux {
