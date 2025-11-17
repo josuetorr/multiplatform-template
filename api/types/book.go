@@ -1,6 +1,12 @@
 package types
 
 type (
+	BookService interface {
+		GetAll() (BookDto, error)
+		GetById(Id) (BookDto, error)
+		Create(CreateBookDto) error
+		Update(UpdateBookDto) error
+	}
 	BaseBook struct {
 		Title string
 		ISBN  ISBN

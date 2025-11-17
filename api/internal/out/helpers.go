@@ -1,10 +1,5 @@
 package out
 
-type DataWithMessage struct {
-	Message string `json:"message"`
-	Data    any    `json:"data"`
-}
-
 type ResponseConfigurator func(*ApiResponse)
 
 func WithMessage(message string) ResponseConfigurator {
