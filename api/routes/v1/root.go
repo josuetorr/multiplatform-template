@@ -6,7 +6,7 @@ import (
 	"github.com/josuetorr/space/api/types"
 )
 
-func NewV1Root(store *repo.Storer, bookService types.BookService) *chi.Mux {
+func NewV1Root(store *repo.Storer, bookService types.BooksService) *chi.Mux {
 	r := chi.NewRouter()
 	r.Post("/books", NewBooksRoot(bookService).ServeHTTP)
 	return r

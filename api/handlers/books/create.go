@@ -8,15 +8,20 @@ import (
 	"github.com/josuetorr/space/api/types"
 )
 
-func CreateBookHandler(bookService types.BookService) out.Handler {
+type createBookResponse struct {
+	Id types.Id
+}
+
+func CreateBookHandler(bookService types.BooksService) out.Handler {
 	return func(w http.ResponseWriter, r *http.Request) (*out.ApiResponse, *out.Err) {
 		defer r.Body.Close()
 		var dto types.CreateBookDto
 		dec := json.NewDecoder(r.Body)
 		dec.Decode(&dto)
-		if err := bookService.Create(dto); err != nil {
+		id, err := bookService.Create(dto)
+		if err != nil {
 			return nil, out.NewInternalError(err.Error())
 		}
-		return out.NewCreated(), nil
+		return out.NewCreated(out.WithData(createBookResponse{id})), nil
 	}
 }

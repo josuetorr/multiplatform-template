@@ -1,11 +1,11 @@
 package types
 
 type (
-	BookService interface {
-		GetAll() (BookDto, error)
-		GetById(Id) (BookDto, error)
-		Create(CreateBookDto) error
-		Update(UpdateBookDto) error
+	BooksService interface {
+		GetAll() ([]*BookDto, error)
+		GetById(Id) (*BookDto, error)
+		Create(CreateBookDto) (Id, error)
+		Update(Id, UpdateBookDto) (Id, error)
 	}
 	BaseBook struct {
 		Title string

@@ -1,4 +1,4 @@
-package utils
+package slice
 
 import (
 	"fmt"
@@ -21,4 +21,12 @@ func SliceToString(slice []string) string {
 	}
 	builder.WriteRune(']')
 	return builder.String()
+}
+
+func Map[T any, U any](s []T, f func(T) U) []U {
+	res := []U{}
+	for _, value := range s {
+		res = append(res, f(value))
+	}
+	return res
 }
