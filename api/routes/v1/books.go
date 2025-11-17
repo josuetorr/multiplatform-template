@@ -9,5 +9,6 @@ import (
 func NewBooksRoot(bookService types.BooksService) *chi.Mux {
 	r := chi.NewRouter()
 	r.Post("/", handlers.CreateBookHandler(bookService).ServeHTTP)
+	r.Get("/", handlers.CreateBookHandler(bookService).ServeHTTP)
 	return r
 }

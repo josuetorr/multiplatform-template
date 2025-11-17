@@ -9,7 +9,7 @@ import (
 )
 
 type createBookResponse struct {
-	Id types.Id
+	Id types.Id `json:"id"`
 }
 
 func CreateBookHandler(bookService types.BooksService) out.Handler {
