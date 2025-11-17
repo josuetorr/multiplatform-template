@@ -10,8 +10,8 @@ type BooksService struct {
 	r *repo.BookRepo
 }
 
-func NewBooksService() *BooksService {
-	return &BooksService{}
+func NewBooksService(r *repo.BookRepo) *BooksService {
+	return &BooksService{r}
 }
 
 func (bs *BooksService) GetAll() ([]*types.BookDto, error) {

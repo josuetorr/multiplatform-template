@@ -8,6 +8,6 @@ import (
 
 func NewV1Root(store *repo.Storer, bookService types.BooksService) *chi.Mux {
 	r := chi.NewRouter()
-	r.Post("/books", NewBooksRoot(bookService).ServeHTTP)
+	r.Mount("/books", NewBooksRoot(bookService))
 	return r
 }

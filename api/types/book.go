@@ -8,9 +8,9 @@ type (
 		Update(Id, UpdateBookDto) (Id, error)
 	}
 	BaseBook struct {
-		Title string
-		ISBN  ISBN
-		URL   string
+		Title string `json:"title"`
+		ISBN  ISBN   `json:"isbn"`
+		URL   string `json:"url"`
 	}
 	BookEntity struct {
 		BaseEntity
@@ -18,7 +18,7 @@ type (
 	}
 	BookDto struct {
 		BookEntity
-		Authors []Author
+		Authors []Author `json:"authors"`
 	}
 	CreateBookDto = BaseBook
 	UpdateBookDto = BookEntity

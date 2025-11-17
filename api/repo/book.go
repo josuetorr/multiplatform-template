@@ -8,9 +8,18 @@ import (
 )
 
 const (
-	selectAllQuery  = "select * from books"
+	selectAllQuery = `
+	select 
+		id,
+		title,
+		isbn,
+		url,
+		createdAt,
+		updatedAt,
+		deletedAt
+	from books`
 	selectByIdQuery = "select * from books where id = ?"
-	insertQuery     = `insert into books(title, isbn, createdAt, updatedAt, deletedAt) values(?,?,?,?,?)`
+	insertQuery     = `insert into books(title, isbn, url, createdAt, updatedAt, deletedAt) values(?,?,?,?,?,?)`
 	updateQuery     = `
 	update books
 	set 
@@ -47,7 +56,7 @@ func (ar *BookRepo) GetAll() ([]*types.BookEntity, error) {
 	res := []*types.BookEntity{}
 	for rows.Next() {
 		c := &types.BookEntity{}
-		err = rows.Scan(c)
+		err = rows.Scan(&c.Id, &c.Title, &c.ISBN, &c.URL, &c.CreatedAt, &c.UpdatedAt, &c.DeletedAt)
 		if err != nil {
 			return nil, err
 		}
@@ -78,6 +87,9 @@ func (ar *BookRepo) Create(data types.CreateBookDto) (types.Id, error) {
 	now := time.Now().Unix()
 	res, err := ar.store.Exec(
 		insertQuery,
+		data.Title,
+		data.ISBN,
+		data.URL,
 		now,
 		now,
 		0,
