@@ -8,21 +8,20 @@ import (
 )
 
 const (
-	selectAllQuery  = "select * from cards"
-	selectByIdQuery = "select * from cards where id = ?"
-	insertQuery     = `
-	insert into cards(createdAt, updatedAt, deletedAt) values(?,?,?)`
-	updateQuery = `
-	update cards
+	selectAllQuery  = "select * from books"
+	selectByIdQuery = "select * from books where id = ?"
+	insertQuery     = `insert into books(title, isbn, createdAt, updatedAt, deletedAt) values(?,?,?,?,?)`
+	updateQuery     = `
+	update books
 	set 
-		createdAt = ?,
+		createdAt = ?,,
 		updatedAt = ?,
 		deletedAt = ?
 	where id = ?;
 	`
-	deleteHardQuery = "delete from cards where id = ?"
+	deleteHardQuery = "delete from books where id = ?"
 	deleteSoftQuery = `
-	update cards
+	update books
 		set deletedAt = ?
 	where id = ?;
 	`
@@ -30,24 +29,24 @@ const (
 
 type Storer = sql.DB
 
-type CardRepo struct {
+type BookRepo struct {
 	store *Storer
 }
 
-func NewCardRepo(store *Storer) *CardRepo {
-	return &CardRepo{
+func NewBookRepo(store *Storer) *BookRepo {
+	return &BookRepo{
 		store: store,
 	}
 }
 
-func (ar *CardRepo) GetAll() (types.Cards_P, error) {
+func (ar *BookRepo) GetAll() ([]*types.BookEntity, error) {
 	rows, err := ar.store.Query(selectAllQuery)
 	if err != nil {
 		return nil, err
 	}
-	res := types.Cards_P{}
+	res := []*types.BookEntity{}
 	for rows.Next() {
-		c := &types.Card{}
+		c := &types.BookEntity{}
 		err = rows.Scan(c)
 		if err != nil {
 			return nil, err
@@ -58,14 +57,14 @@ func (ar *CardRepo) GetAll() (types.Cards_P, error) {
 	return res, nil
 }
 
-func (ar *CardRepo) GetById(id types.Id) (*types.Card, error) {
+func (ar *BookRepo) GetById(id types.Id) (*types.BookEntity, error) {
 	row, err := ar.store.Query(selectByIdQuery, id)
 	if err != nil {
 		return nil, err
 	}
-	var c *types.Card = nil
+	var c *types.BookEntity = nil
 	for row.Next() {
-		c = &types.Card{}
+		c = &types.BookEntity{}
 		// TODO: add all fields
 		err = row.Scan(c)
 		if err != nil {
@@ -75,7 +74,7 @@ func (ar *CardRepo) GetById(id types.Id) (*types.Card, error) {
 	return c, nil
 }
 
-func (ar *CardRepo) Create(data types.CreateCardDto) (types.Id, error) {
+func (ar *BookRepo) Create(data types.CreateBookDto) (types.Id, error) {
 	now := time.Now().Unix()
 	res, err := ar.store.Exec(
 		insertQuery,
@@ -89,7 +88,7 @@ func (ar *CardRepo) Create(data types.CreateCardDto) (types.Id, error) {
 	return res.LastInsertId()
 }
 
-func (ar *CardRepo) Update(id types.Id, data types.UpdateCardDto) (types.Id, error) {
+func (ar *BookRepo) Update(id types.Id, data types.UpdateBookDto) (types.Id, error) {
 	now := time.Now().Unix()
 	res, err := ar.store.Exec(
 		updateQuery,
@@ -104,12 +103,12 @@ func (ar *CardRepo) Update(id types.Id, data types.UpdateCardDto) (types.Id, err
 	return res.LastInsertId()
 }
 
-func (ar *CardRepo) DeleteHard(id types.Id) error {
+func (ar *BookRepo) DeleteHard(id types.Id) error {
 	_, err := ar.store.Exec(deleteHardQuery, id)
 	return err
 }
 
-func (ar *CardRepo) DeleteSoft(id types.Id) error {
+func (ar *BookRepo) DeleteSoft(id types.Id) error {
 	now := time.Now().Unix()
 	_, err := ar.store.Exec(deleteSoftQuery, now, id)
 	return err
